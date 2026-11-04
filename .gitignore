@@ -21,3 +21,6 @@ Thumbs.db
 
 # Subnet router (contiene TS_AUTHKEY)
 .env.on
+
+# Build local de Tailscale (binario + tarball)
+.tsbuild/
