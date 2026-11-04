@@ -15,8 +15,8 @@ param()
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $ProjectRoot
 
-# Cargar variables de .env
-$EnvFile = Join-Path $ProjectRoot ".env"
+# Cargar variables de .env.mtc
+$EnvFile = Join-Path $ProjectRoot ".env.mtc"
 $localPort = 13389
 $targetHost = "172.22.48.52"
 $targetPort = 3389

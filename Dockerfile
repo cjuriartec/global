@@ -9,6 +9,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     openconnect \
     socat \
+    microsocks \
     vpnc-scripts \
     iptables \
     iproute2 \
@@ -32,4 +33,3 @@ COPY healthcheck.sh /app/healthcheck.sh
 RUN chmod +x /app/entrypoint.sh /app/healthcheck.sh
 
 ENTRYPOINT ["/app/entrypoint.sh"]
-

@@ -1,114 +1,66 @@
-# Gateway VPN GlobalProtect Independiente en Docker (Contenedor Único)
+# Gateways de acceso en Docker (Windows)
 
-Este proyecto permite conectarse de forma simultánea a dos VPNs Palo Alto GlobalProtect de empresas diferentes en un mismo equipo Windows, manteniendo ambas redes **completamente aisladas e independientes** mediante **un único contenedor Docker**.
+Dos accesos **independientes**, cada uno en su propio stack de Docker Compose:
 
----
+| Stack | Qué hace | Perfil | Script |
+| :--- | :--- | :--- | :--- |
+| **MTC** | Abre una VPN GlobalProtect propia (OpenConnect/`tun0`) dentro del contenedor y publica un **RDP** en `127.0.0.1:13389`. | base | `scripts\start.ps1` |
+| **ON** | Sobre la GlobalProtect que ya corre en Windows, expone un **proxy local** (SOCKS5 + reenvíos TCP) hacia la red de ON. | `on` | `scripts\start-on.ps1` |
+| **ON remoto** | **Subnet router Tailscale**: da acceso a la red de ON a **otra PC** por una malla cifrada. | `remote` | `scripts\start-remote.ps1` |
 
-## 🚀 Arquitectura del Sistema
-
-```text
-WINDOWS HOST
-│
-├── GlobalProtect Oficial (Cliente Windows)
-│   └── VPN Empresa 1 (conexión corporativa habitual en el host)
-│
-├── Docker
-│   └── Contenedor Único: gp_gateway_empresa2
-│       ├── OpenConnect (Túnel VPN Empresa 2 en interfaz tun0)
-│       ├── Routing Policy (preserva socket eth0 hacia el host Windows)
-│       ├── Iptables Killswitch (bloquea fugas fuera de tun0)
-│       └── Socat Proxy (reenvía 0.0.0.0:3389 -> 172.22.48.52:3389)
-│
-└── Cliente Windows Remote Desktop (mstsc.exe)
-    └── Conexión a 127.0.0.1:13389
-        └── Contenedor Docker
-            └── 172.22.48.52:3389
-```
+MTC y ON no se mezclan: son empresas y redes distintas.
 
 ---
 
-## ✨ Características Principales
+## Estructura
 
-- **Un Solo Contenedor Docker:** Todo el gateway (VPN + Proxy RDP) corre dentro de un único contenedor Docker autónomo.
-- **100% Contenedores Docker:** Se gestiona íntegramente mediante comandos estándar de Docker (`docker run` o `docker compose`) desde PowerShell o CMD.
-- **Aislamiento Total:** Windows no añade rutas de la Empresa 2 ni modifica su servidor DNS. La VPN de Empresa 1 se ejecuta de forma nativa sin ninguna interferencia.
-- **Seguridad y Killswitch:** Si el túnel de la Empresa 2 se interrumpe, el tráfico hacia `172.22.48.52` se bloquea automáticamente por cortafuegos (`iptables`), impidiendo cualquier fuga hacia la red física o hacia la Empresa 1.
-- **Acceso Exclusivo en Localhost:** El puerto `13389` se expone **únicamente** en `127.0.0.1`, evitando accesos no deseados desde la LAN o Wi-Fi.
-- **Multi-Autenticación:** Soporte para:
-  - Credenciales directas (Usuario y Contraseña en `.env`).
-  - Segundo factor interactivo (Push MFA, Microsoft Authenticator, TOTP, SMS).
-  - Autenticación federada SAML 2.0 / SSO (Azure AD / Entra ID, Okta).
-  - Certificados digitales de cliente (mTLS).
-
----
-
-## 📂 Estructura del Repositorio
-
-| Archivo / Carpeta | Descripción |
+| Archivo | Descripción |
 | :--- | :--- |
-| `docker-compose.yml` | Orquestación del servicio único `gateway`. |
-| `Dockerfile` | Imagen Debian con OpenConnect, Socat, iptables y utilidades. |
-| `entrypoint.sh` | Script de inicialización, enrutamiento, killswitch y ejecución coordinada. |
-| `healthcheck.sh` | Comprobación de salud del túnel tun0, OpenConnect y Socat. |
-| `.env.example` | Plantilla documentada de variables de configuración. |
-| `INSTALL.md` | [Guía de instalación paso a paso](file:///c:/User/global/INSTALL.md). |
-| `USAGE.md` | [Manual de uso, autenticación y troubleshooting](file:///c:/User/global/USAGE.md). |
-| `config/` | Directorio local para certificados y cookies SAML (ignorado por Git). |
-| `scripts/start.ps1` | Script para iniciar el contenedor en Windows. |
-| `scripts/stop.ps1` | Script para detener y liberar recursos. |
-| `scripts/test-connection.ps1` | Script de diagnóstico y validación de sockets. |
-| `scripts/get-saml-cookie.ps1` | Asistente para obtención de cookies SAML/SSO. |
+| `docker-compose.yml` | Define los 3 servicios: `gateway` (MTC), `gateway_on`, `tailscale_on`. |
+| `Dockerfile` | Imagen Debian con openconnect, socat, microsocks y utilidades. |
+| `entrypoint.sh` | Arranque: modo `builtin` (MTC, abre túnel) o `external` (ON, usa el del host). |
+| `healthcheck.sh` | Salud de cada modo. |
+| `.env.mtc` | Config de MTC (VPN + RDP). *Ignorado por Git.* |
+| `.env.on` | Config de ON (proxy + Tailscale). *Ignorado por Git.* |
+| `config/` | Certificados opcionales de MTC (mTLS). *Ignorado por Git.* |
+| `scripts/start.ps1`, `stop.ps1`, `test-connection.ps1` | Operación de MTC. |
+| `scripts/start-on.ps1`, `start-remote.ps1` | Operación de ON. |
+| `REMOTE.md` | Guía del acceso remoto a ON (Tailscale). |
 
 ---
 
-## ⚡ Inicio Rápido
+## MTC — VPN + RDP
 
-### Opción A: Con Docker Compose (Recomendado)
-
-1. **Configurar variables:**
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-   Edita `.env` con los datos del servidor VPN y usuario de la **Empresa 2**.
-
-2. **Iniciar el contenedor:**
-   ```powershell
-   docker compose up -d --build
-   ```
-   *(O usa el script automatizado: `.\scripts\start.ps1`)*
-
-### Opción B: Directamente con `docker run` (Sin Compose)
-
-1. **Compilar la imagen:**
-   ```powershell
-   docker build -t global-gateway .
-   ```
-
-2. **Ejecutar el contenedor:**
-   ```powershell
-   docker run -d `
-     --name gp_gateway_empresa2 `
-     --cap-add=NET_ADMIN `
-     --device=/dev/net/tun `
-     -p 127.0.0.1:13389:3389 `
-     -v ${PWD}/config:/config:ro `
-     --env-file .env `
-     --restart unless-stopped `
-     global-gateway
-   ```
-
----
-
-## 🖥️ Conexión de Escritorio Remoto (RDP)
-
-Una vez que el contenedor esté corriendo y la VPN conectada:
 ```powershell
+# Edita .env.mtc con el servidor, usuario y contraseña, luego:
+.\scripts\start.ps1
 mstsc.exe /v:127.0.0.1:13389
 ```
 
+Detener: `.\scripts\stop.ps1`
+
 ---
 
-## 📖 Documentación Adicional
+## ON — proxy local
 
-- Consulta [INSTALL.md](file:///c:/User/global/INSTALL.md) para detalles de instalación y verificación de aislamiento de red.
-- Consulta [USAGE.md](file:///c:/User/global/USAGE.md) para opciones de autenticación (SAML, MFA interactivo, certificados) y resolución de problemas.
+Requiere GlobalProtect conectado en Windows.
+
+```powershell
+.\scripts\start-on.ps1
+```
+
+- SOCKS5: `socks5h://127.0.0.1:1080` (gitlab.on.pe, navegador, git)
+- SQL Server: `127.0.0.1,11433` → `10.1.4.40:1433`
+
+Agregar destinos: edita `PORT_FORWARDS` en `.env.on` y publica el puerto en `gateway_on.ports`.
+
+---
+
+## ON — acceso desde otra PC
+
+Subnet router Tailscale. Ver **[REMOTE.md](REMOTE.md)** para el detalle.
+
+```powershell
+# TS_AUTHKEY en .env.on, luego:
+.\scripts\start-remote.ps1
+```
