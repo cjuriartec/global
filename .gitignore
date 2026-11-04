@@ -1,0 +1,20 @@
+# Entorno local y secretos
+.env
+.env.local
+config/cookie.txt
+config/*.key
+config/*.p12
+config/*.pfx
+config/*.pem
+!config/.gitkeep
+
+# Logs y volcados temporales
+*.log
+logs/
+
+# Archivos del sistema y de editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
