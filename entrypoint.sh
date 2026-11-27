@@ -80,18 +80,37 @@ if [ "$TUNNEL_MODE" = "builtin" ]; then
         exit 1
     fi
 
-    OPENCONNECT_CMD="openconnect --protocol=gp --script=/usr/share/vpnc-scripts/vpnc-script --csd-wrapper=/usr/libexec/openconnect/hipreport.sh --os=${VPN_CLIENTOS:-win}"
+    # Informe HIP: si hay uno personalizado en /config, se usa ese (copiado a una
+    # ruta con permiso de ejecucion, porque /config va montado de solo lectura).
+    HIP_SCRIPT="/usr/libexec/openconnect/hipreport.sh"
+    if [ -f "/config/hipreport.sh" ]; then
+        cp /config/hipreport.sh /tmp/hipreport.sh
+        chmod +x /tmp/hipreport.sh
+        HIP_SCRIPT="/tmp/hipreport.sh"
+        echo "[GATEWAY HIP] Usando informe HIP personalizado (/config/hipreport.sh)."
+    fi
+
+    # User-Agent identico al cliente oficial de Windows. El MTC bloquea por
+    # tipo de cliente/OS (Linux y Android caen; Windows y Mac pasan), y el UA
+    # es una de las senales. Se usa un arreglo para respetar los espacios.
+    DEFAULT_UA="PAN GlobalProtect/6.2.8-263 (Microsoft Windows 11 Pro , 64-bit)"
+    OC=(openconnect --protocol=gp \
+        --script=/usr/share/vpnc-scripts/vpnc-script \
+        --csd-wrapper="$HIP_SCRIPT" \
+        --os="${VPN_CLIENTOS:-win}" \
+        --useragent="${VPN_USER_AGENT:-$DEFAULT_UA}")
 
     if [ -n "$VPN_CERT" ] && [ -f "$VPN_CERT" ]; then
-        OPENCONNECT_CMD="$OPENCONNECT_CMD --certificate=$VPN_CERT"
+        OC+=(--certificate="$VPN_CERT")
     fi
 
     if [ -n "$VPN_KEY" ] && [ -f "$VPN_KEY" ]; then
-        OPENCONNECT_CMD="$OPENCONNECT_CMD --sslkey=$VPN_KEY"
+        OC+=(--sslkey="$VPN_KEY")
     fi
 
     if [ -n "$VPN_EXTRA_ARGS" ]; then
-        OPENCONNECT_CMD="$OPENCONNECT_CMD $VPN_EXTRA_ARGS"
+        # Division intencional en palabras (varios flags en una sola variable).
+        OC+=($VPN_EXTRA_ARGS)
     fi
 
     AUTH_TYPE="${VPN_AUTH_TYPE:-password}"
@@ -117,7 +136,7 @@ if [ "$TUNNEL_MODE" = "builtin" ]; then
             fi
 
             echo "[GATEWAY AUTH] Conectando con Cookie SAML (usuario: ${VPN_USER:-?})..."
-            printf "%s" "$COOKIE" | $OPENCONNECT_CMD $USER_FLAG --usergroup="${VPN_USERGROUP:-gateway:prelogin-cookie}" --passwd-on-stdin "$VPN_SERVER" &
+            printf "%s" "$COOKIE" | "${OC[@]}" $USER_FLAG --usergroup="${VPN_USERGROUP:-gateway:prelogin-cookie}" --passwd-on-stdin "$VPN_SERVER" &
             VPN_PID=$!
             ;;
 
@@ -127,7 +146,7 @@ if [ "$TUNNEL_MODE" = "builtin" ]; then
             if [ -n "$VPN_USER" ]; then
                 USER_FLAG="-u $VPN_USER"
             fi
-            $OPENCONNECT_CMD $USER_FLAG "$VPN_SERVER" &
+            "${OC[@]}" $USER_FLAG "$VPN_SERVER" &
             VPN_PID=$!
             ;;
 
@@ -139,11 +158,11 @@ if [ "$TUNNEL_MODE" = "builtin" ]; then
 
             echo "[GATEWAY AUTH] Conectando usuario: $VPN_USER..."
             if [ -n "$VPN_PASSWORD" ]; then
-                printf "%s" "$VPN_PASSWORD" | $OPENCONNECT_CMD -u "$VPN_USER" --passwd-on-stdin "$VPN_SERVER" &
+                printf "%s" "$VPN_PASSWORD" | "${OC[@]}" -u "$VPN_USER" --passwd-on-stdin "$VPN_SERVER" &
                 VPN_PID=$!
             else
                 echo "[GATEWAY WARN] VPN_PASSWORD vacía. Ejecutando interactivo..."
-                $OPENCONNECT_CMD -u "$VPN_USER" "$VPN_SERVER" &
+                "${OC[@]}" -u "$VPN_USER" "$VPN_SERVER" &
                 VPN_PID=$!
             fi
             ;;
