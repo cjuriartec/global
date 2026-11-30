@@ -56,6 +56,10 @@ if [ "$TUNNEL_MODE" = "builtin" ]; then
     ETH_DEV=$(ip route show default | awk '{print $5; exit}')
     ETH_GW=$(ip route show default | awk '{print $3; exit}')
     ETH_IP=$(ip -4 addr show dev "$ETH_DEV" 2>/dev/null | awk '/inet / {print $2}' | cut -d/ -f1)
+    # Subred Docker (p.ej. 172.19.0.0/16). Se captura AQUI, antes de que openconnect
+    # arranque: la VPN suele empujar una ruta que SOLAPA esta subred por tun0 y
+    # sobreescribe la ruta conectada de eth0, dejandola irresoluble despues.
+    ETH_NET=$(ip -o -4 route show dev "$ETH_DEV" scope link proto kernel 2>/dev/null | awk '{print $1; exit}')
 
     if [ -n "$ETH_IP" ] && [ -n "$ETH_GW" ]; then
         echo "[GATEWAY NET] Preservando ruta eth0 (IP: $ETH_IP, GW: $ETH_GW)..."
@@ -193,6 +197,38 @@ if [ "$TUNNEL_MODE" = "builtin" ]; then
         echo "[GATEWAY ERROR] Timeout esperando la interfaz tun0 tras $MAX_WAIT segundos."
         kill -SIGINT "$VPN_PID" 2>/dev/null || true
         exit 1
+    fi
+
+    # --------------------------------------------------------------------------
+    # Enrutamiento de subred (para que el nodo tailscale_on exporte la red MTC).
+    # Si otro contenedor del proyecto (tailscale_on) reenvía tráfico de la red
+    # MTC hacia este gateway por la red Docker, lo NATeamos por tun0 con la IP de
+    # la sesión (HIP válido). Entra por eth0 y sale por tun0.
+    # --------------------------------------------------------------------------
+    if [ "${ENABLE_SUBNET_ROUTING:-false}" = "true" ]; then
+        echo "[GATEWAY NET] Enrutamiento de subred activo: NAT de la red Docker -> tun0."
+        iptables -t nat -C POSTROUTING -o tun0 -j MASQUERADE 2>/dev/null \
+            || iptables -t nat -A POSTROUTING -o tun0 -j MASQUERADE
+        iptables -C FORWARD -o tun0 -j ACCEPT 2>/dev/null \
+            || iptables -A FORWARD -o tun0 -j ACCEPT
+        iptables -C FORWARD -i tun0 -m state --state RELATED,ESTABLISHED -j ACCEPT 2>/dev/null \
+            || iptables -A FORWARD -i tun0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+
+        # El servidor VPN suele empujar rutas RFC1918 que SOLAPAN la red Docker
+        # (aquí 172.19.0.0/16 llega por tun0). Eso hace que el tráfico de RETORNO
+        # hacia los otros contenedores (p.ej. tailscale_on) se vaya por el túnel y
+        # se pierda (conntrack queda en SYN_RECV). Forzamos que la subred Docker se
+        # resuelva por eth0 con una regla de mayor prioridad que las del túnel.
+        # DOCKER_NET se captura temprano (ETH_NET), antes de que la VPN la pise.
+        DOCKER_NET="$ETH_NET"
+        if [ -n "$DOCKER_NET" ]; then
+            echo "[GATEWAY NET] Fijando retorno de la red Docker ($DOCKER_NET) por $ETH_DEV."
+            ip route replace "$DOCKER_NET" dev "$ETH_DEV" scope link table 110 2>/dev/null || true
+            ip rule del to "$DOCKER_NET" lookup 110 2>/dev/null || true
+            ip rule add to "$DOCKER_NET" lookup 110 pref 90 2>/dev/null || true
+        else
+            echo "[GATEWAY WARN] No pude determinar la subred Docker; el retorno a otros contenedores puede fallar."
+        fi
     fi
 
 else

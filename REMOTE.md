@@ -21,7 +21,7 @@ que ya usa `gateway_on` (Docker NATea al host y el host enruta por GlobalProtect
 ## Puesta en marcha (una sola vez)
 
 1. **Auth key**: genera una en <https://login.tailscale.com/admin/settings/keys>
-   y pégala en `.env.on` → `TS_AUTHKEY=`.
+   y pégala en `.env` → `TS_AUTHKEY=`.
 2. **Arranca el router** (con GlobalProtect ya conectado):
    ```powershell
    .\scripts\start-remote.ps1
@@ -43,7 +43,7 @@ Listo: desde la PC remota ya alcanzas gitlab, testhub, SQL (`10.1.4.40,1433`), e
 
 - Esta PC (el router) **encendida**, con **GlobalProtect conectado** y el
   contenedor `gp_tailscale_on` corriendo.
-- Añadir más subredes: edita `TS_ROUTES` en `.env.on`, reinicia el script
+- Añadir más subredes: edita `TS_ROUTES` en `.env`, reinicia el script
   y aprueba las nuevas rutas en la consola.
 
 ## Nota de seguridad

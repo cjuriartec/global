@@ -2,7 +2,7 @@
 .SYNOPSIS
     Inicia el contenedor unico del Gateway VPN de Empresa 2 y Proxy RDP.
 .DESCRIPTION
-    Verifica los requisitos, comprueba el archivo .env.mtc, compila la imagen
+    Verifica los requisitos, comprueba el archivo .env, compila la imagen
     y levanta el contenedor unico en segundo plano o modo interactivo.
 #>
 
@@ -21,11 +21,11 @@ Write-Host "============================================================" -Foreg
 Write-Host "   Iniciando Gateway GlobalProtect Unico (Empresa 2)       " -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
-# 1. Comprobar existencia del archivo .env.mtc
-$EnvFile = Join-Path $ProjectRoot ".env.mtc"
+# 1. Comprobar existencia del archivo .env
+$EnvFile = Join-Path $ProjectRoot ".env"
 
 if (-not (Test-Path $EnvFile)) {
-    Write-Host "[ERROR] No se encontro .env.mtc con los datos de la VPN de MTC." -ForegroundColor Red
+    Write-Host "[ERROR] No se encontro .env. Copia .env.example a .env y rellena los datos de la VPN de MTC." -ForegroundColor Red
     exit 1
 }
 
@@ -41,7 +41,7 @@ try {
     exit 1
 }
 
-# 3. Leer variables clave de .env.mtc
+# 3. Leer variables clave de .env
 $envLines = Get-Content $EnvFile | Where-Object { $_ -match '^([^#=]+)=(.*)$' }
 $config = @{}
 foreach ($line in $envLines) {

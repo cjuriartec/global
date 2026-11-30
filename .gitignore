@@ -1,6 +1,7 @@
-# Entorno local y secretos
-.env.mtc
-.env.local
+# Entorno local y secretos (unificado en .env). La plantilla .env.example SI se versiona.
+.env
+.env.*
+!.env.example
 config/cookie.txt
 config/*.key
 config/*.p12
@@ -18,9 +19,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-
-# Subnet router (contiene TS_AUTHKEY)
-.env.on
 
 # Build local de Tailscale (binario + tarball)
 .tsbuild/

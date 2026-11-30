@@ -7,7 +7,7 @@
     subredes de ON (TS_ROUTES). Una PC remota, con Tailscale instalado y "usar
     rutas de subred" activado, alcanza gitlab.on.pe, 10.1.3.52, 10.1.4.40:1433, etc.
 
-    Antes de usar:  copia tu auth key de Tailscale en .env.on (TS_AUTHKEY=...).
+    Antes de usar:  copia tu auth key de Tailscale en .env (TS_AUTHKEY=...).
 #>
 [CmdletBinding()]
 param(
@@ -25,14 +25,14 @@ if (-not $gp) {
 }
 
 # 2. La auth key tiene que estar puesta.
-$envFile = Join-Path $ProjectRoot ".env.on"
+$envFile = Join-Path $ProjectRoot ".env"
 if (-not (Test-Path $envFile)) {
-    Write-Host "[ERROR] Falta .env.on. Crealo y pon TS_AUTHKEY." -ForegroundColor Red
+    Write-Host "[ERROR] Falta .env. Copia .env.example a .env y pon TS_AUTHKEY." -ForegroundColor Red
     exit 1
 }
 $hasKey = Select-String -Path $envFile -Pattern '^\s*TS_AUTHKEY\s*=\s*\S' -Quiet
 if (-not $hasKey) {
-    Write-Host "[ERROR] TS_AUTHKEY vacio en .env.on." -ForegroundColor Red
+    Write-Host "[ERROR] TS_AUTHKEY vacio en .env." -ForegroundColor Red
     Write-Host "        Genera una en https://login.tailscale.com/admin/settings/keys y pegala." -ForegroundColor Yellow
     exit 1
 }
@@ -56,15 +56,19 @@ Write-Host ""
 Write-Host "============== SUBNET ROUTER ON ACTIVO ==============" -ForegroundColor Green
 Write-Host " Falta UNA vez en la consola de Tailscale:" -ForegroundColor White
 Write-Host "   1. Machines -> on-subnet-router -> Edit route settings" -ForegroundColor Gray
-Write-Host "      -> Aprueba las subredes 10.1.2.0/24, 10.1.3.0/24, 10.1.4.0/24" -ForegroundColor Gray
+Write-Host "      -> Aprueba ON: 10.1.2.0/24, 10.1.3.0/24, 10.1.4.0/24" -ForegroundColor Gray
+Write-Host "      -> Aprueba MTC: 172.22.48.0/24  (RDP 172.22.48.52) si usas MTC_ROUTES" -ForegroundColor Gray
 Write-Host "   2. (DNS) DNS -> Nameservers -> Add -> 10.1.2.156" -ForegroundColor Gray
 Write-Host "      -> Restrict to domain:  on.pe   (repite: onempresas.pe)" -ForegroundColor Gray
+Write-Host "   NOTA MTC: requiere el stack base (gateway) conectado con su HIP." -ForegroundColor Gray
 Write-Host ""
 Write-Host " En la PC REMOTA (una sola vez):" -ForegroundColor White
 Write-Host "   - Instala Tailscale y entra a la MISMA tailnet." -ForegroundColor Gray
 Write-Host "   - Windows:  tailscale up --accept-routes --accept-dns" -ForegroundColor Gray
 Write-Host "   - Ya resuelve y conecta: gitlab.on.pe, testhub-qa.onempresas.pe," -ForegroundColor Gray
 Write-Host "     10.1.3.52:9001, 10.1.4.40:1433, etc." -ForegroundColor Gray
+Write-Host "   - MOVIL Android:  app Tailscale (misma tailnet) + 'Use subnet routes'," -ForegroundColor Gray
+Write-Host "     luego RD Client -> 172.22.48.52:3389 (MTC)." -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Green
 Write-Host ""
 Write-Host " IMPORTANTE: este equipo (el router) debe quedar encendido, con" -ForegroundColor Yellow

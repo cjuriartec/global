@@ -1,0 +1,8 @@
+# Los scripts de shell SIEMPRE con LF: se ejecutan dentro de contenedores Linux.
+# Un CRLF rompe el shebang (bash: '\r': command not found).
+*.sh text eol=lf
+entrypoint.sh text eol=lf
+healthcheck.sh text eol=lf
+.tsbuild/*.sh text eol=lf
+config/*.sh text eol=lf
+config-on/*.sh text eol=lf

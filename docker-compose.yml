@@ -17,12 +17,16 @@ services:
       - net.ipv4.ip_forward=1
       - net.ipv4.conf.all.rp_filter=2
     env_file:
-      - .env.mtc
+      - .env
+    environment:
+      # NAT de la red Docker -> tun0, para que el nodo tailscale_on exporte la red MTC.
+      - ENABLE_SUBNET_ROUTING=true
     # Publicar el puerto local RDP exclusivamente en la interfaz de bucle invertido 127.0.0.1 de Windows
     ports:
       - "127.0.0.1:${LOCAL_RDP_PORT:-13389}:3389"
     volumes:
       - ./config:/config:ro
+      - ./entrypoint.sh:/app/entrypoint.sh:ro   # aplica cambios sin reconstruir la imagen
     restart: unless-stopped
     stdin_open: true
     tty: true
@@ -39,7 +43,7 @@ services:
   # host. Imagen propia (on-tailscale) con el binario de Tailscale horneado:
   # no se descarga nada de Docker Hub. Anuncia las subredes TS_ROUTES.
   #   .\scripts\start-remote.ps1   (o: docker compose --profile remote up -d)
-  # Requisito: GlobalProtect conectado + TS_AUTHKEY en .env.on.
+  # Requisito: GlobalProtect conectado + TS_AUTHKEY en .env.
   # ==============================================================================
   tailscale_on:
     image: on-tailscale:latest
@@ -47,7 +51,7 @@ services:
     hostname: ${TS_HOSTNAME:-on-subnet-router}
     profiles: ["remote"]            # no arranca con el "up" base
     env_file:
-      - .env.on
+      - .env
     dns:                            # DNS de ON (resuelve público + interno); evita el DNS intermitente
       - 10.1.2.156
       - 10.1.2.175
@@ -59,6 +63,7 @@ services:
       - net.ipv4.ip_forward=1
     volumes:
       - tailscale_on_state:/var/lib/tailscale
+      - ./.tsbuild/ts-entrypoint.sh:/app/ts-entrypoint.sh:ro   # aplica cambios sin reconstruir on-tailscale
     restart: unless-stopped
 
 volumes:

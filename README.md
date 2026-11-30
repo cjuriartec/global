@@ -20,8 +20,8 @@ MTC y ON no se mezclan: son empresas y redes distintas.
 | `Dockerfile` | Imagen Debian con openconnect, socat, microsocks y utilidades. |
 | `entrypoint.sh` | Arranque: modo `builtin` (MTC, abre túnel) o `external` (ON, usa el del host). |
 | `healthcheck.sh` | Salud de cada modo. |
-| `.env.mtc` | Config de MTC (VPN + RDP). *Ignorado por Git.* |
-| `.env.on` | Config de ON (proxy + Tailscale). *Ignorado por Git.* |
+| `.env` | Config **unificada** de MTC (VPN + RDP) y ON (proxy + Tailscale). *Ignorado por Git.* |
+| `.env.example` | Plantilla versionada: copia a `.env` y rellena. |
 | `config/` | Certificados opcionales de MTC (mTLS). *Ignorado por Git.* |
 | `scripts/start.ps1`, `stop.ps1`, `test-connection.ps1` | Operación de MTC. |
 | `scripts/start-on.ps1`, `start-remote.ps1` | Operación de ON. |
@@ -32,7 +32,7 @@ MTC y ON no se mezclan: son empresas y redes distintas.
 ## MTC — VPN + RDP
 
 ```powershell
-# Edita .env.mtc con el servidor, usuario y contraseña, luego:
+# Copia .env.example a .env y edita servidor, usuario y contraseña, luego:
 .\scripts\start.ps1
 mstsc.exe /v:127.0.0.1:13389
 ```
@@ -52,7 +52,7 @@ Requiere GlobalProtect conectado en Windows.
 - SOCKS5: `socks5h://127.0.0.1:1080` (gitlab.on.pe, navegador, git)
 - SQL Server: `127.0.0.1,11433` → `10.1.4.40:1433`
 
-Agregar destinos: edita `PORT_FORWARDS` en `.env.on` y publica el puerto en `gateway_on.ports`.
+Agregar destinos: edita `PORT_FORWARDS` en `.env` y publica el puerto en `gateway_on.ports`.
 
 ---
 
@@ -61,6 +61,6 @@ Agregar destinos: edita `PORT_FORWARDS` en `.env.on` y publica el puerto en `gat
 Subnet router Tailscale. Ver **[REMOTE.md](REMOTE.md)** para el detalle.
 
 ```powershell
-# TS_AUTHKEY en .env.on, luego:
+# TS_AUTHKEY en .env, luego:
 .\scripts\start-remote.ps1
 ```
