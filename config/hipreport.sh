@@ -9,7 +9,11 @@
 # orden de atributos) NO emparejaba. Este reproduce el formato real:
 #   - categoria unica "anti-malware"
 #   - <Prod vendor="..." name="..." .../> auto-cerrado, prodType="3"
-#   - interfaces, cifrado, firewall y patch-management reales
+#   - interfaces, cifrado, firewall, patch-management y DLP reales
+#
+# Valores obtenidos con scripts/extract-hip-full.ps1. El informe HIP crudo de
+# referencia (fuente de verdad versionada) esta en config/hip-report.captured.xml.
+# Ultima recaptura: 2026-11-30 (pan_gp_hrpt.xml generado 11/30/2026 15:23:50).
 #
 # Campos dinamicos (los exige OpenConnect/servidor): md5, user-name, ip, hora.
 # Identidad y postura: valores reales del equipo (impersonado).
@@ -133,6 +137,12 @@ cat <<EOF
 				</entry>
 				<entry>
 					<ProductInfo>
+						<Prod vendor="Microsoft Corporation" name="Windows File History" version="10.0.26100.9949"/>
+						<last-backup-time>n/a</last-backup-time>
+					</ProductInfo>
+				</entry>
+				<entry>
+					<ProductInfo>
 						<Prod vendor="Microsoft Corporation" name="Windows Backup and Restore" version="10.0.26100.9949"/>
 						<last-backup-time>n/a</last-backup-time>
 					</ProductInfo>
@@ -141,6 +151,17 @@ cat <<EOF
 		</entry>
 		<entry name="disk-encryption">
 			<list>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Sophos Limited" name="Sophos Endpoint Agent" version="2026.2.2.1.0"/>
+						<drives>
+							<entry>
+								<drive-name>All</drive-name>
+								<enc-state>unknown</enc-state>
+							</entry>
+						</drives>
+					</ProductInfo>
+				</entry>
 				<entry>
 					<ProductInfo>
 						<Prod vendor="Microsoft Corporation" name="BitLocker Drive Encryption" version="10.0.26100.9549"/>
@@ -196,6 +217,16 @@ cat <<EOF
 				</entry>
 			</list>
 			<missing-patches/>
+		</entry>
+		<entry name="data-loss-prevention">
+			<list>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Trellix" name="Trellix Data Loss Prevention - Endpoint" version="11.14.0.4142"/>
+						<is-enabled>yes</is-enabled>
+					</ProductInfo>
+				</entry>
+			</list>
 		</entry>
 	</categories>
 </hip-report>

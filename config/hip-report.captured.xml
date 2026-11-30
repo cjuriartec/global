@@ -1,0 +1,1392 @@
+﻿<hip-report>
+	<md5-sum>1c907b78a12ec89b894ce078aae4459e</md5-sum>
+	<user-name>curiarte-ext%40on.pe</user-name>
+	<domain></domain>
+	<host-name>9CURIACH01</host-name>
+	<host-id>d1d256a5-868e-487e-b4e7-388c9b5bbc15</host-id>
+	<ip-address>10.216.136.42</ip-address>
+	<ipv6-address></ipv6-address>
+	<generate-time>11/30/2026 15:23:50</generate-time>
+	<hip-report-version>4</hip-report-version>
+	<categories>
+		<entry name="host-info">
+			<client-version>6.2.8-263</client-version>
+			<os>Microsoft Windows 11 Pro , 64-bit</os>
+			<os-vendor>Microsoft</os-vendor>
+			<domain>optical-ip.com</domain>
+			<host-name>9CURIACH01</host-name>
+			<host-id>d1d256a5-868e-487e-b4e7-388c9b5bbc15</host-id>
+			<network-interface>
+				<entry name="{CF2AD841-014E-4176-BD1C-FB2E170AF2B2}">
+					<description>PANGP Virtual Ethernet Adapter Secure #2</description>
+					<mac-address>02-50-41-00-00-01</mac-address>
+					<ip-address>
+						<entry name="10.216.136.42"/>
+					</ip-address>
+				</entry>
+				<entry name="{43511DFC-DA8A-4B78-9698-955ED20084C7}">
+					<description>Hyper-V Virtual Ethernet Adapter</description>
+					<mac-address>00-15-5D-86-01-00</mac-address>
+					<ip-address>
+						<entry name="172.21.16.1"/>
+					</ip-address>
+					<ipv6-address>
+						<entry name="fe80::3a3f:a187:4410:d415"/>
+					</ipv6-address>
+				</entry>
+				<entry name="{45C701A6-3F18-4B2A-83F4-F92A449EE7AB}">
+					<description>Realtek 8852BE-VT Wireless LAN WiFi 6 PCI-E NIC #4</description>
+					<mac-address>82-8B-5B-06-10-4D</mac-address>
+					<ip-address>
+						<entry name="169.254.69.163"/>
+					</ip-address>
+					<ipv6-address>
+						<entry name="fe80::6da4:e54c:e3ec:45de"/>
+					</ipv6-address>
+				</entry>
+				<entry name="{0F300010-483F-4F76-957C-0D27D019DFAB}">
+					<description>Realtek 8852BE-VT Wireless LAN WiFi 6 PCI-E NIC #5</description>
+					<mac-address>8E-8B-5B-06-10-4D</mac-address>
+					<ip-address>
+						<entry name="169.254.126.211"/>
+					</ip-address>
+					<ipv6-address>
+						<entry name="fe80::6cbc:e93c:4d1f:119d"/>
+					</ipv6-address>
+				</entry>
+				<entry name="{6D038783-3454-426F-B376-08DAFAFE8B20}">
+					<description>VMware Virtual Ethernet Adapter for VMnet1</description>
+					<mac-address>00-50-56-C0-00-01</mac-address>
+					<ip-address>
+						<entry name="192.168.134.1"/>
+					</ip-address>
+					<ipv6-address>
+						<entry name="fe80::5063:bc1e:a585:4292"/>
+					</ipv6-address>
+				</entry>
+				<entry name="{22994C66-302A-470E-8C33-9A2A3EDB6570}">
+					<description>Realtek 8852BE-VT Wireless LAN WiFi 6 PCI-E NIC</description>
+					<mac-address>8C-8B-5B-06-10-4D</mac-address>
+					<ip-address>
+						<entry name="10.23.62.115"/>
+					</ip-address>
+					<ipv6-address>
+						<entry name="fe80::1220:425a:282a:4e5f"/>
+					</ipv6-address>
+				</entry>
+				<entry name="{9599F89C-0EE6-4F66-9409-6CE3CFA5A0C9}">
+					<description>Bluetooth Device (Personal Area Network)</description>
+					<mac-address>8C-8B-5B-06-10-4E</mac-address>
+					<ip-address>
+						<entry name="169.254.107.229"/>
+					</ip-address>
+					<ipv6-address>
+						<entry name="fe80::2d85:5d8d:6d6a:c4c4"/>
+					</ipv6-address>
+				</entry>
+				<entry name="{E7577B33-C0D4-11F0-90BF-806E6F6E6963}">
+					<description>Software Loopback Interface 1</description>
+					<mac-address></mac-address>
+					<ip-address>
+						<entry name="127.0.0.1"/>
+					</ip-address>
+					<ipv6-address>
+						<entry name="::1"/>
+					</ipv6-address>
+				</entry>
+				<entry name="{11500CC2-8461-4190-B0AE-FCBEDC00F93A}">
+					<description>Hyper-V Virtual Ethernet Adapter #2</description>
+					<mac-address>00-15-5D-A7-DA-3B</mac-address>
+					<ip-address>
+						<entry name="172.17.224.1"/>
+					</ip-address>
+					<ipv6-address>
+						<entry name="fe80::90df:9c2e:145c:6910"/>
+					</ipv6-address>
+				</entry>
+			</network-interface>
+		</entry>
+		<entry name="anti-malware">
+			<list>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Sophos Limited" name="Sophos Endpoint Agent" version="2026.2.2.1.0" defver="2026.11.30" engver="3.98.2.1" datemon="11" dateday="30" dateyear="2026" prodType="3" osType="1"/>
+						<real-time-protection>yes</real-time-protection>
+						<last-full-scan-time>n/a</last-full-scan-time>
+					</ProductInfo>
+				</entry>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Microsoft Corporation" name="Windows Defender" version="4.18.25100.9008" defver="1.441.326.0" engver="1.1.25100.9002" datemon="11" dateday="18" dateyear="2025" prodType="3" osType="1"/>
+						<real-time-protection>n/a</real-time-protection>
+						<last-full-scan-time>n/a</last-full-scan-time>
+					</ProductInfo>
+				</entry>
+			</list>
+		</entry>
+		<entry name="disk-backup">
+			<list>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Microsoft Corporation" name="Microsoft OneDrive" version="26.212.1029.0006"/>
+						<last-backup-time>n/a</last-backup-time>
+					</ProductInfo>
+				</entry>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Microsoft Corporation" name="Windows File History" version="10.0.26100.9949"/>
+						<last-backup-time>n/a</last-backup-time>
+					</ProductInfo>
+				</entry>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Microsoft Corporation" name="Windows Backup and Restore" version="10.0.26100.9949"/>
+						<last-backup-time>n/a</last-backup-time>
+					</ProductInfo>
+				</entry>
+			</list>
+		</entry>
+		<entry name="disk-encryption">
+			<list>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Sophos Limited" name="Sophos Endpoint Agent" version="2026.2.2.1.0"/>
+						<drives>
+							<entry>
+								<drive-name>All</drive-name>
+								<enc-state>unknown</enc-state>
+							</entry>
+						</drives>
+					</ProductInfo>
+				</entry>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Microsoft Corporation" name="BitLocker Drive Encryption" version="10.0.26100.9549"/>
+						<drives>
+							<entry>
+								<drive-name>C:\</drive-name>
+								<enc-state>encrypted</enc-state>
+							</entry>
+							<entry>
+								<drive-name>All</drive-name>
+								<enc-state>encrypted</enc-state>
+							</entry>
+						</drives>
+					</ProductInfo>
+				</entry>
+			</list>
+		</entry>
+		<entry name="firewall">
+			<list>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Sophos Limited" name="Sophos Endpoint Agent" version="2026.2.2.1.0"/>
+						<is-enabled>yes</is-enabled>
+					</ProductInfo>
+				</entry>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Microsoft Corporation" name="Windows Firewall" version="10.0.26100.9711"/>
+						<is-enabled>yes</is-enabled>
+					</ProductInfo>
+				</entry>
+			</list>
+		</entry>
+		<entry name="patch-management">
+			<list>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Trellix" name="Trellix Agent" version="5.8.7.752"/>
+						<is-enabled>yes</is-enabled>
+					</ProductInfo>
+				</entry>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Microsoft Corporation" name="Windows Update Agent" version="1510.2610.1012.0"/>
+						<is-enabled>yes</is-enabled>
+					</ProductInfo>
+				</entry>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="ZOHO Corp" name="ManageEngine Endpoint Central - Agent" version="11.4.2540.11.W"/>
+						<is-enabled>yes</is-enabled>
+					</ProductInfo>
+				</entry>
+			</list>
+			<missing-patches>
+				<entry>
+					<title>Windows Malicious Software Removal Tool x64 - Nov 2026 (KB890830)</title>
+					<description>Windows Malicious Software Removal Tool x64 - Nov 2026 (KB890830)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSRT-001</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>2026-11 Cumulative Update Preview for .NET Framework 3.5 and 4.8.1 for Windows 11, version 
+25H2 for x64 (KB5137003)</title>
+					<description>2026-11 Cumulative Update Preview for .NET Framework 3.5 and 4.8.1 for Windows 11, version 
+25H2 for x64 (KB5137003)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3738</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2610 of Retail Version(20527.20196)</title>
+					<description>Update for Office 2021 for x64 2610 of Retail Version(20527.20196)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>3</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Microsoft Visual C++ 2015-2022 Redistributable (x86) (14.52.37029.0)</title>
+					<description>Microsoft Visual C++ 2015-2022 Redistributable (x86) (14.52.37029.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3550</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Microsoft Visual C++ 2015-2022 Redistributable (x64) (14.52.37029.0)</title>
+					<description>Microsoft Visual C++ 2015-2022 Redistributable (x64) (14.52.37029.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3550</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Microsoft ODBC driver 18 for SQL server (x64) (18.7.1.1)</title>
+					<description>Microsoft ODBC driver 18 for SQL server (x64) (18.7.1.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3565</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Microsoft OLE DB driver 19 for SQL server (x64) (19.4.3.0)</title>
+					<description>Microsoft OLE DB driver 19 for SQL server (x64) (19.4.3.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3566</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Microsoft ODBC driver 17 for SQL server (x64) (17.12.1.1)</title>
+					<description>Microsoft ODBC driver 17 for SQL server (x64) (17.12.1.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3570</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>2026-11 Cumulative Update Preview for Windows 11, version 25H2 for x64-based Systems 
+(KB5132057) (26200.10075)</title>
+					<description>2026-11 Cumulative Update Preview for Windows 11, version 25H2 for x64-based Systems 
+(KB5132057) (26200.10075)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3736</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Feature Update via Windows 11, version 26H2 Enablement Package (24H2/25H2 - 26H2) (x64)</title>
+					<description>Feature Update via Windows 11, version 26H2 Enablement Package (24H2/25H2 - 26H2) (x64)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3729</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>2026-11 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5132061) 
+(26200.9974)</title>
+					<description>2026-11 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5132061) 
+(26200.9974)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS26-NOV3</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>3</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for .NET Runtime (x64) (10.0.15) (KB5135241)</title>
+					<description>Update for .NET Runtime (x64) (10.0.15) (KB5135241)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS26-DOTNET</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for .NET SDK (x64) (10.0.404) (KB5135241)</title>
+					<description>Update for .NET SDK (x64) (10.0.404) (KB5135241)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS26-DOTNET</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Java Runtime Environment 1.8 (8.0.5130.4) (Manual Upload Required)</title>
+					<description>Java Runtime Environment 1.8 (8.0.5130.4) (Manual Upload Required)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-053</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Google Chrome (x64) (158.0.8127.88,158.0.8127.89)</title>
+					<description>Google Chrome (x64) (158.0.8127.88,158.0.8127.89)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-017</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>3</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Inkscape (x64) (1.4)</title>
+					<description>Inkscape (x64) (1.4)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-108</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Oracle VM VirtualBox (7.2.22)</title>
+					<description>Oracle VM VirtualBox (7.2.22)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-129</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Docker Desktop (4.100.1)</title>
+					<description>Docker Desktop (4.100.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-780</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>DBeaver x64 (26.2.5.2)</title>
+					<description>DBeaver x64 (26.2.5.2)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-805</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (32.7.4)</title>
+					<description>Draw.io (x64) (32.7.4)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>GlobalProtect 6.2 (x64) (6.2.8.1085)</title>
+					<description>GlobalProtect 6.2 (x64) (6.2.8.1085)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-1356</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>VMware Workstation (26H1u1) (Manual Upload Required)</title>
+					<description>VMware Workstation (26H1u1) (Manual Upload Required)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-646</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.38.5)</title>
+					<description>Postman (x64) (User Based) (12.38.5)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Node.js 24 (LTS) (MSI) (x64) (24.22.3)</title>
+					<description>Node.js 24 (LTS) (MSI) (x64) (24.22.3)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-792</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>PostgreSQL 18 (x64) (18.7-2)</title>
+					<description>PostgreSQL 18 (x64) (18.7-2)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-1294</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>PostgreSQL 18 (x64) (18.7-1)</title>
+					<description>PostgreSQL 18 (x64) (18.7-1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-1294</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Node.js 24 (LTS) (MSI) (x64) (24.22.2)</title>
+					<description>Node.js 24 (LTS) (MSI) (x64) (24.22.2)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-792</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Node.js 24 (LTS) (MSI) (x64) (24.22.1)</title>
+					<description>Node.js 24 (LTS) (MSI) (x64) (24.22.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-792</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Node.js 24 (MSI) (x64) (24.22.0)</title>
+					<description>Node.js 24 (MSI) (x64) (24.22.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-792</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Node.js 24 (MSI) (x64) (24.21.0)</title>
+					<description>Node.js 24 (MSI) (x64) (24.21.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-792</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Node.js 24 (MSI) (x64) (24.20.0)</title>
+					<description>Node.js 24 (MSI) (x64) (24.20.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-792</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Node.js 24 (MSI) (x64) (24.19.0)</title>
+					<description>Node.js 24 (MSI) (x64) (24.19.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-792</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Node.js 24 (MSI) (x64) (24.18.1)</title>
+					<description>Node.js 24 (MSI) (x64) (24.18.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-792</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.38.3)</title>
+					<description>Postman (x64) (User Based) (12.38.3)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.38.0)</title>
+					<description>Postman (x64) (User Based) (12.38.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.37.3)</title>
+					<description>Postman (x64) (User Based) (12.37.3)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.37.2)</title>
+					<description>Postman (x64) (User Based) (12.37.2)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.37.1)</title>
+					<description>Postman (x64) (User Based) (12.37.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.36.4)</title>
+					<description>Postman (x64) (User Based) (12.36.4)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.36.2)</title>
+					<description>Postman (x64) (User Based) (12.36.2)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.36.1)</title>
+					<description>Postman (x64) (User Based) (12.36.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Postman (x64) (User Based) (12.35.5)</title>
+					<description>Postman (x64) (User Based) (12.35.5)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-859</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>GlobalProtect 6.2 (x64) (6.2.8.1084)</title>
+					<description>GlobalProtect 6.2 (x64) (6.2.8.1084)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-1356</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>GlobalProtect 6.2 (x64) (6.2.8.1045)</title>
+					<description>GlobalProtect 6.2 (x64) (6.2.8.1045)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-1356</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>GlobalProtect 6.2 (x64) (6.2.8.1032)</title>
+					<description>GlobalProtect 6.2 (x64) (6.2.8.1032)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-1356</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (32.6.10)</title>
+					<description>Draw.io (x64) (32.6.10)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (32.6.1)</title>
+					<description>Draw.io (x64) (32.6.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (32.5.5)</title>
+					<description>Draw.io (x64) (32.5.5)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (32.4.1)</title>
+					<description>Draw.io (x64) (32.4.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (32.3.0)</title>
+					<description>Draw.io (x64) (32.3.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (31.7.0)</title>
+					<description>Draw.io (x64) (31.7.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (31.5.3)</title>
+					<description>Draw.io (x64) (31.5.3)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (31.5.2)</title>
+					<description>Draw.io (x64) (31.5.2)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Draw.io (x64) (31.4.5)</title>
+					<description>Draw.io (x64) (31.4.5)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-912</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>0</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>DBeaver x64 (26.2.5)</title>
+					<description>DBeaver x64 (26.2.5)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-805</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>DBeaver x64 (26.2.4)</title>
+					<description>DBeaver x64 (26.2.4)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-805</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>DBeaver x64 (26.2.3)</title>
+					<description>DBeaver x64 (26.2.3)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-805</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>DBeaver x64 (26.2.2)</title>
+					<description>DBeaver x64 (26.2.2)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-805</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>DBeaver x64 (26.2.1)</title>
+					<description>DBeaver x64 (26.2.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-805</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>DBeaver x64 (26.2.0)</title>
+					<description>DBeaver x64 (26.2.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-805</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>DBeaver x64 (26.1.5)</title>
+					<description>DBeaver x64 (26.1.5)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-805</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>DBeaver x64 (26.1.4)</title>
+					<description>DBeaver x64 (26.1.4)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-805</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Docker Desktop (4.99.0)</title>
+					<description>Docker Desktop (4.99.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-780</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Docker Desktop (4.98.0)</title>
+					<description>Docker Desktop (4.98.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-780</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Docker Desktop (4.97.0)</title>
+					<description>Docker Desktop (4.97.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-780</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Docker Desktop (4.96.3)</title>
+					<description>Docker Desktop (4.96.3)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-780</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Docker Desktop (4.96.1)</title>
+					<description>Docker Desktop (4.96.1)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-780</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Docker Desktop (4.96.0)</title>
+					<description>Docker Desktop (4.96.0)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-780</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Oracle VM VirtualBox (7.2.20)</title>
+					<description>Oracle VM VirtualBox (7.2.20)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-129</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Oracle VM VirtualBox (7.2.18)</title>
+					<description>Oracle VM VirtualBox (7.2.18)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-129</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Oracle VM VirtualBox (7.2.16)</title>
+					<description>Oracle VM VirtualBox (7.2.16)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-129</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Oracle VM VirtualBox (7.2.14)</title>
+					<description>Oracle VM VirtualBox (7.2.14)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-129</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Java Runtime Environment 1.8 (8.0.5110.33) (Manual Upload Required)</title>
+					<description>Java Runtime Environment 1.8 (8.0.5110.33) (Manual Upload Required)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-053</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Java Runtime Environment 1.8 (8.0.5110.32) (Manual Upload Required)</title>
+					<description>Java Runtime Environment 1.8 (8.0.5110.32) (Manual Upload Required)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-053</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Java Runtime Environment 1.8 (8.0.5110.9) (Manual Upload Required)</title>
+					<description>Java Runtime Environment 1.8 (8.0.5110.9) (Manual Upload Required)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>TU-053</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for .NET SDK (x64) (10.0.403) (KB5133966)</title>
+					<description>Update for .NET SDK (x64) (10.0.403) (KB5133966)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS26-DOTNET</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for .NET SDK (x64) (10.0.402) (KB5130036)</title>
+					<description>Update for .NET SDK (x64) (10.0.402) (KB5130036)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS26-DOTNET</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for .NET Runtime (x64) (10.0.14) (KB5133966)</title>
+					<description>Update for .NET Runtime (x64) (10.0.14) (KB5133966)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS26-DOTNET</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for .NET Runtime (x64) (10.0.13) (KB5130036)</title>
+					<description>Update for .NET Runtime (x64) (10.0.13) (KB5130036)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS26-DOTNET</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for .NET Runtime (x64) (10.0.12) (KB5126106)</title>
+					<description>Update for .NET Runtime (x64) (10.0.12) (KB5126106)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS26-DOTNET</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for .NET Runtime (x64) (10.0.11) (KB5122106)</title>
+					<description>Update for .NET Runtime (x64) (10.0.11) (KB5122106)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS26-DOTNET</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>2</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>2026-10 Cumulative Update Preview for Windows 11, version 25H2 for x64-based Systems 
+(KB5127936) (26200.9818)</title>
+					<description>2026-10 Cumulative Update Preview for Windows 11, version 25H2 for x64-based Systems 
+(KB5127936) (26200.9818)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3733</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>2026-10 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5134133) 
+(26200.9725)</title>
+					<description>2026-10 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5134133) 
+(26200.9725)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MSWU-3732</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2609 of Retail Version(20430.20182)</title>
+					<description>Update for Office 2021 for x64 2609 of Retail Version(20430.20182)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>3</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2609 of Retail Version(20430.20146)</title>
+					<description>Update for Office 2021 for x64 2609 of Retail Version(20430.20146)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2609 of Retail Version(20430.20118)</title>
+					<description>Update for Office 2021 for x64 2609 of Retail Version(20430.20118)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2609 of Retail Version(20430.20092)</title>
+					<description>Update for Office 2021 for x64 2609 of Retail Version(20430.20092)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2608 of Retail Version(20326.20158)</title>
+					<description>Update for Office 2021 for x64 2608 of Retail Version(20326.20158)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2608 of Retail Version(20326.20144)</title>
+					<description>Update for Office 2021 for x64 2608 of Retail Version(20326.20144)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>3</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2608 of Retail Version(20326.20132)</title>
+					<description>Update for Office 2021 for x64 2608 of Retail Version(20326.20132)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2608 of Retail Version(20326.20112)</title>
+					<description>Update for Office 2021 for x64 2608 of Retail Version(20326.20112)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2608 of Retail Version(20326.20100)</title>
+					<description>Update for Office 2021 for x64 2608 of Retail Version(20326.20100)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2607 of Retail Version(20228.20190)</title>
+					<description>Update for Office 2021 for x64 2607 of Retail Version(20228.20190)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>3</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2607 of Retail Version(20228.20158)</title>
+					<description>Update for Office 2021 for x64 2607 of Retail Version(20228.20158)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2607 of Retail Version(20228.20124)</title>
+					<description>Update for Office 2021 for x64 2607 of Retail Version(20228.20124)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+				<entry>
+					<title>Update for Office 2021 for x64 2607 of Retail Version(20228.20110)</title>
+					<description>Update for Office 2021 for x64 2607 of Retail Version(20228.20110)</description>
+					<product></product>
+					<vendor></vendor>
+					<info-url></info-url>
+					<kb-article-id>MS21-O2021R</kb-article-id>
+					<security-bulletin-id></security-bulletin-id>
+					<severity>-1</severity>
+					<category>security_update</category>
+					<is-installed>no</is-installed>
+				</entry>
+			</missing-patches>
+		</entry>
+		<entry name="data-loss-prevention">
+			<list>
+				<entry>
+					<ProductInfo>
+						<Prod vendor="Trellix" name="Trellix Data Loss Prevention - Endpoint" version="11.14.0.4142"/>
+						<is-enabled>yes</is-enabled>
+					</ProductInfo>
+				</entry>
+			</list>
+		</entry>
+	</categories>
+</hip-report>
