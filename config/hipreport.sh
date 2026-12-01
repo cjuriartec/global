@@ -3,7 +3,7 @@
 # hipreport.sh  —  Informe HIP para OpenConnect (--csd-wrapper)
 #
 # Emite un informe HIP IDENTICO al que genera el GlobalProtect oficial de
-# Windows (capturado de pan_gp_hrpt.xml del equipo 9CURIACH01). El MTC empezo
+# Windows (capturado de pan_gp_hrpt.xml del equipo 9PROVCH01). El MTC empezo
 # a exigir una postura HIP que solo satisfacen Windows/macOS; el formato del
 # template original de OpenConnect (anti-virus/anti-spyware, prodType 1/2, otro
 # orden de atributos) NO emparejaba. Este reproduce el formato real:
@@ -42,11 +42,11 @@ fi
 
 # Usuario desde la cookie (para que el user-name del HIP cuadre con la sesion)
 USER=$(echo "$COOKIE" | sed -rn 's/(.+&|^)user=([^&]+)(&.+|$)/\2/p')
-[ -z "$USER" ] && USER="curiarte-ext%40on.pe"
+[ -z "$USER" ] && USER="usuario%40on.pe"
 
 # Identidad real del equipo impersonado (overridable por entorno)
 HOSTID="${HIP_HOSTID:-d1d256a5-868e-487e-b4e7-388c9b5bbc15}"
-HOSTNAME_REAL="${HIP_HOSTNAME:-9CURIACH01}"
+HOSTNAME_REAL="${HIP_HOSTNAME:-9PROVCH01}"
 DOMAIN_REAL="${HIP_DOMAIN:-optical-ip.com}"
 
 # Hora y fecha (la firma del antivirus se mantiene "al dia")

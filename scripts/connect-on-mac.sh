@@ -7,7 +7,7 @@
 # openconnect solo no logra en macOS (captura del `globalprotectcallback:`).
 #
 # Mantiene TU HIP: `--hip <ejecutable>` recibe nuestro config/hipreport.sh, que
-# reproduce la postura real de la máquina Windows 9CURIACH01 (Sophos, Trellix,
+# reproduce la postura real de la máquina Windows 9PROVCH01 (Sophos, Trellix,
 # BitLocker, etc.) que el gateway de ON exige. `--os Windows` cuadra con ese HIP.
 #
 # Modo PRUEBA: valores hardcodeados abajo (no lee .env).

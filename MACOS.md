@@ -19,7 +19,7 @@ Dos muros, confirmados en pruebas:
    XML server response"*.
 2. **El HIP tiene que ser el de Windows:** el gateway de ON exige una postura con
    productos concretos (Sophos, Trellix, BitLocker…) que **tu Mac no tiene**. Por
-   eso hay que **enviar el HIP capturado de la máquina Windows** (`9CURIACH01`),
+   eso hay que **enviar el HIP capturado de la máquina Windows** (`9PROVCH01`),
    no el real del Mac. Un cliente que genere su propio HIP (la app oficial) sería
    rechazado.
 
@@ -67,7 +67,7 @@ sudo -E gpclient connect conecta.on.pe \
 
 | Opción | Para qué |
 | :--- | :--- |
-| `--hip <script>` | **Aquí va TU HIP**: gpclient ejecuta [config/hipreport.sh](config/hipreport.sh) como `--csd-wrapper` y envía ese informe (postura Windows real de `9CURIACH01`). |
+| `--hip <script>` | **Aquí va TU HIP**: gpclient ejecuta [config/hipreport.sh](config/hipreport.sh) como `--csd-wrapper` y envía ese informe (postura Windows real de `9PROVCH01`). |
 | `--os Windows` | Te declara Windows, coherente con el HIP. |
 | `--client-version 6.2.8-263` | Misma versión de cliente que el HIP. |
 | `--clean` | No reusar cookies viejas (causaban cancelaciones instantáneas). |

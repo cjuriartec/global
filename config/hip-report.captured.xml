@@ -1,8 +1,8 @@
 ﻿<hip-report>
 	<md5-sum>1c907b78a12ec89b894ce078aae4459e</md5-sum>
-	<user-name>curiarte-ext%40on.pe</user-name>
+	<user-name>usuario%40on.pe</user-name>
 	<domain></domain>
-	<host-name>9CURIACH01</host-name>
+	<host-name>9PROVCH01</host-name>
 	<host-id>d1d256a5-868e-487e-b4e7-388c9b5bbc15</host-id>
 	<ip-address>10.216.136.42</ip-address>
 	<ipv6-address></ipv6-address>
@@ -14,7 +14,7 @@
 			<os>Microsoft Windows 11 Pro , 64-bit</os>
 			<os-vendor>Microsoft</os-vendor>
 			<domain>optical-ip.com</domain>
-			<host-name>9CURIACH01</host-name>
+			<host-name>9PROVCH01</host-name>
 			<host-id>d1d256a5-868e-487e-b4e7-388c9b5bbc15</host-id>
 			<network-interface>
 				<entry name="{CF2AD841-014E-4176-BD1C-FB2E170AF2B2}">
