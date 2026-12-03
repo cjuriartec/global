@@ -61,6 +61,65 @@ LOGF="/tmp/connect-on-mac.log"
 VERBOSE=()
 [ "${DEBUG:-0}" = "1" ] && VERBOSE=(-vv)   # DEBUG=1 ./scripts/connect-on-mac.sh
 
+# ------------------------------------------------------------------------------
+# Limpieza robusta al salir (trap)
+#
+# openconnect reescribe la tabla de rutas y el DNS al conectar, y SOLO los
+# restaura si recibe un cierre limpio (SIGINT, p.ej. Ctrl+C). Si el proceso muere
+# de golpe —al cerrar VSCode, que manda SIGHUP/SIGKILL a la terminal, o al matar
+# el shell— ese teardown NO corre: la ruta por defecto queda apuntando a un túnel
+# muerto y el DNS a los resolvers de la VPN. Resultado: sin internet aunque
+# cambies de WiFi, hasta reiniciar la Mac.
+#
+# Este trap lo evita: fuerza el cierre limpio de openconnect (SIGINT vía sudo) y,
+# si la red quedó rota igual, la restaura reiniciando el WiFi y limpiando la caché
+# DNS. 'sudo -n' reusa el timestamp aún caliente del sudo del túnel; si ya expiró,
+# la parte con privilegios se omite en silencio (pero openconnect ya habrá
+# recibido la señal por la terminal en el caso normal de Ctrl+C).
+#
+# NOTA: lo más seguro sigue siendo correr la VPN en una terminal propia (no la
+# integrada de VSCode) y desconectar con Ctrl+C. Esto es defensa en profundidad.
+# ------------------------------------------------------------------------------
+cleanup() {
+    trap - INT TERM HUP EXIT          # desarma para no re-entrar
+    set +e
+
+    # 1) Cierre limpio de gpclient/openconnect (corren como root -> sudo -n).
+    #    SIGINT dispara el teardown propio de openconnect (restaura ruta y DNS).
+    sudo -n pkill -INT  -f 'gpclient|openconnect' 2>/dev/null || true
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        pgrep -f 'gpclient|openconnect' >/dev/null 2>&1 || break
+        sleep 0.3
+    done
+    sudo -n pkill -TERM -f 'gpclient|openconnect' 2>/dev/null || true
+
+    # 2) ¿La ruta por defecto quedó colgando de un túnel muerto (o no hay ruta)?
+    local defif
+    defif="$(route -n get default 2>/dev/null | awk '/interface:/{print $2}')"
+    if [ -z "$defif" ] || [ "${defif#utun}" != "$defif" ]; then
+        warn "La red quedó rota (ruta por defecto -> '${defif:-ninguna}'). Restaurando..."
+        local wifi_dev
+        wifi_dev="$(networksetup -listallhardwareports 2>/dev/null \
+            | awk '/Hardware Port: Wi-Fi/{getline; print $2; exit}')"
+        if [ -n "$wifi_dev" ]; then
+            networksetup -setairportpower "$wifi_dev" off 2>/dev/null || true
+            sleep 1
+            networksetup -setairportpower "$wifi_dev" on  2>/dev/null || true
+            warn "WiFi ($wifi_dev) reiniciado; la red debería volver por DHCP."
+        else
+            warn "No pude hallar el WiFi; si no hay internet, reinícialo a mano."
+        fi
+        # 3) Limpia caché/resolvers DNS (pudieron quedar en los de la VPN).
+        sudo -n killall -HUP mDNSResponder 2>/dev/null || true
+        sudo -n dscacheutil -flushcache    2>/dev/null || true
+    fi
+
+    log "Limpieza completa."
+}
+on_signal() { echo >&2; warn "Señal recibida, desconectando limpiamente..."; cleanup; exit 130; }
+trap on_signal INT TERM HUP
+trap cleanup   EXIT
+
 log "Conectando a ${VPN_SERVER} como ${VPN_USER}... (log: $LOGF)"
 log "Pasos: (1) escribe tu clave de macOS (sudo)."
 log "(2) Por cada URL que imprima gpclient (portal y gateway): cópiala, ábrela en"
